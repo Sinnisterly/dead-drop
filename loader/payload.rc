@@ -1,0 +1,2 @@
+// The C# payload. build.ps1 copies it here before the native build.
+101 RCDATA "payload.bin"

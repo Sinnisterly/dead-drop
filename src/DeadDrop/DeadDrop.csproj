@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>DeadDrop</AssemblyName>
+    <RootNamespace>DeadDrop</RootNamespace>
+    <Version>0.0.2</Version>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DebugType>portable</DebugType>
+    <Deterministic>true</Deterministic>
+    <!-- Keep local folder paths out of the DLL and PDB. -->
+    <PathMap>$(MSBuildProjectDirectory)=DeadDrop</PathMap>
+    <!-- Change this, set a GamePath environment variable, or run build.ps1 -GamePath. -->
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Escape from Duckov</GamePath>
+    <Managed>$(GamePath)\Duckov_Data\Managed</Managed>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Managed)\UnityEngine*.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.InputSystem.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(Managed)\TeamSoda.Duckov.Core.dll" Private="false" />
+    <Reference Include="$(Managed)\ItemStatsSystem.dll" Private="false" />
+    <Reference Include="$(Managed)\TeamSoda.Duckov.Utilities.dll" Private="false" />
+    <Reference Include="$(Managed)\Sirenix.OdinInspector.Attributes.dll" Private="false" />
+    <Reference Include="$(Managed)\Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(Managed)\LeTai.TranslucentImage.dll" Private="false" />
+    <Reference Include="$(Managed)\UniTask.dll" Private="false" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Not compiled against: only embedded, and loaded if no mod brought a copy (see HarmonyHost). -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.1" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <EmbeddedResource Include="$(PkgLib_Harmony)\lib\net472\0Harmony.dll" LogicalName="DeadDrop.0Harmony.dll" />
+    <EmbeddedResource Include="Locales\en.json" LogicalName="DeadDrop.en.json" />
+    <EmbeddedResource Include="..\..\assets\icons.png" LogicalName="DeadDrop.icons.png" />
+    <EmbeddedResource Include="..\..\assets\by-loathe.png" LogicalName="DeadDrop.logo.png" />
+  </ItemGroup>
+  <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Managed)\TeamSoda.Duckov.Core.dll')" Text="Escape from Duckov was not found in '$(GamePath)'. See the README to set GamePath." />
+  </Target>
+</Project>
