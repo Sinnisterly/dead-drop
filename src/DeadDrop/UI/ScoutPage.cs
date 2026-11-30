@@ -30,7 +30,7 @@ namespace DeadDrop
             var list = ScoutFeatures.Scan();
             int known = list.Count(c => c.Known);
             v.Count.text = string.Format(L.T("scout.count"), list.Count);
-            var strip = Ui.Strip(m, L.T("scout.containers"), known + " / " + list.Count);
+            var strip = Ui.Strip(m, L.T("scout.containers") + "  ·  " + known + " / " + list.Count);
             FeatureRows.StripButton(strip, L.T("scout.rescan"), () => Menu.Refresh());
             bar.Show(m, list, null, L.T("scout.none"), null, (area, c) =>
             {

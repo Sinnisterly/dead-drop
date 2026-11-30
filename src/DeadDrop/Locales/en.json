@@ -781,7 +781,7 @@
   "shops.none": "No shops known yet. Visit one to add it.",
   "shops.here": "In this level",
   "shops.elsewhere": "Not in this level, uses its saved stock",
-  "shops.restocksIn": "restock in {0}",
+  "shops.restocksIn": "restock: {0}",
   "shops.all": "All shops",
   "shops.restockAll": "Restock all",
   "shops.restocked": "Restocked {0}",

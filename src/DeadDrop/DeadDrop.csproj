@@ -11,6 +11,7 @@
     <Deterministic>true</Deterministic>
     <!-- Keep local folder paths out of the DLL and PDB. -->
     <PathMap>$(MSBuildProjectDirectory)=DeadDrop</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
     <!-- Change this, set a GamePath environment variable, or run build.ps1 -GamePath. -->
     <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Escape from Duckov</GamePath>
     <Managed>$(GamePath)\Duckov_Data\Managed</Managed>

@@ -208,6 +208,7 @@ namespace DeadDrop
             if (hoverOver == null) hoverOver = line;
             RectTransform marks = Ui.Node("Marks", line);
             marks.SetAsFirstSibling();
+            Ui.Size(marks, flexW: 0); // or it takes half of the row's empty space
             if (sideBySide) Ui.Across(marks, 8);
             else Ui.Column(marks, 2).childAlignment = TextAnchor.MiddleCenter;
             Star(marks, id, hoverOver);
@@ -255,7 +256,7 @@ namespace DeadDrop
             RectTransform line = Ui.TwoLine(parent, L.T(nameKey ?? id), Hint(id));
             RectTransform marks = Ui.Node("Marks", line);
             marks.SetAsFirstSibling();
-            Ui.Size(marks, 24, 24);
+            Ui.Size(marks, 24, 24, 0);
             Ui.Column(marks, 0);
             Pin(marks, id, line);
             KeyArea(line, id);

@@ -217,7 +217,7 @@ namespace DeadDrop
             Size(bg, h: 44 + LineHeight(16) * hintLines);
             Across(bg, 14, 16);
             RectTransform text = Node("Text", bg.transform);
-            Size(text, flexW: 1);
+            Size(text, 0, flexW: 1); // only gets the space the controls don't use, so they are never cut off
             Column(text, 0).childAlignment = TextAnchor.MiddleLeft;
             Size(Text(text, title, Theme.Body, Theme.Text), h: LineHeight(Theme.Body));
             var h = Text(text, hint, 16, Theme.Muted, TextAlignmentOptions.TopLeft);
@@ -296,7 +296,9 @@ namespace DeadDrop
                 catch (Exception ex) { Log.Error("UI", "Button '" + text + "' failed: " + ex); }
             });
             var t = Text(bg.transform, text, 20, primary ? Theme.BlueInk : Theme.Text, TextAlignmentOptions.Center);
-            Stretch(t.rectTransform, 12, 0, 12, 0);
+            // Narrow buttons have less space at the sides, or a short label like + would be cut off.
+            float side = width < 0 ? 12 : Mathf.Min(12, width / 8f);
+            Stretch(t.rectTransform, side, 0, side, 0);
             if (width < 0) Size(bg, t.GetPreferredValues(text).x + 40, height);
             return b;
         }

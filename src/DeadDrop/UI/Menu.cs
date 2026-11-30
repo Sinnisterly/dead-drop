@@ -228,6 +228,10 @@ namespace DeadDrop
             Refresh(moved, moved);
         }
 
+        // Unity can say a page too short to scroll is at the bottom, so count it as the top.
+        private static float Position(ScrollRect s) =>
+            s.content.rect.height <= s.viewport.rect.height ? 1f : s.verticalNormalizedPosition;
+
         // Builds the current page again, keeping the scroll position. sideToTop shows what was just picked.
         public static void Refresh(bool sideToTop = false, bool mainToTop = false)
         {
@@ -235,7 +239,7 @@ namespace DeadDrop
             if (current == null || mainHost == null) return;
             var mainScroll = mainHost.GetComponent<ScrollRect>();
             var sideScroll = sideHost.GetComponent<ScrollRect>();
-            float m = mainScroll.verticalNormalizedPosition, s = sideScroll.verticalNormalizedPosition;
+            float m = Position(mainScroll), s = Position(sideScroll);
             Clear(mainContent);
             Clear(sideContent);
             heading.text = current.Name;

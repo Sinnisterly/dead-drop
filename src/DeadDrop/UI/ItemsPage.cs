@@ -118,7 +118,7 @@ namespace DeadDrop
             var b = bg.gameObject.AddComponent<Button>();
             b.transition = Selectable.Transition.None;
             int id = m.id;
-            b.onClick.AddListener(() => { picked = id; amount = 1; Menu.Refresh(); });
+            b.onClick.AddListener(() => { picked = id; amount = 1; Menu.Refresh(true); });
             HoverTip.On(bg).Card = () => HoverCards.Item(id);
             if (m.icon != null)
             {
